@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Arabic Quest">
+<meta name="application-name" content="Arabic Quest">
+<meta name="theme-color" content="#4ECDC4">
+<meta name="description" content="Learn Arabic letters, vowels, and words through a fun cartoon adventure game! All 28 letters, harakat, and 150+ words.">
+<meta name="keywords" content="arabic, learning, game, letters, harakat, education, kids, language">
+<meta name="author" content="Arabic Quest">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Arabic Quest 🌙 — Learn Arabic">
+<meta property="og:description" content="A fun cartoon adventure game to learn Arabic letters, vowels, and words!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Apple Touch Icons -->
+<link rel="apple-touch-icon" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="72x72" href="icons/icon-72.png">
+<link rel="apple-touch-icon" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128.png">
+<link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
+
+<!-- Apple Splash Screens -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>Arabic Quest 🌙 — Learn Arabic</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky:#87CEEB; --sky2:#B8E4F7; --sand:#F5DFA0; --sand2:#E8C96A; --sand3:#D4A843;
+  --teal:#4ECDC4; --teal2:#2BAA9E; --sun:#FFD93D; --sun2:#FFC107;
+  --coral:#FF6B6B; --coral2:#E05555; --mint:#6BCB77; --mint2:#4DA85A;
+  --purple:#C77DFF; --purple2:#9B4DCA; --orange:#FF9F43; --orange2:#E08020;
+  --blue:#5BA4CF; --blue2:#3A7DB5; --pink:#FF85A1; --pink2:#D4607A;
+  --white:#FFFEF5; --ink:#2D2A22; --ink2:#5A5347; --shadow:rgba(45,42,34,0.15);
+  --font:'Baloo 2',cursive; --arabic:'Amiri',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--sky);min-height:100vh;overflow-x:hidden;user-select:none;}
+
+/* CLOUDS */
+.cloud{position:fixed;background:white;border-radius:50px;opacity:.8;pointer-events:none;z-index:0;}
+.cloud::before,.cloud::after{content:'';position:absolute;background:white;border-radius:50%;}
+.c1{width:130px;height:44px;top:7%;left:-160px;animation:cf 30s linear infinite;}
+.c1::before{width:65px;height:58px;top:-32px;left:18px;}
+.c1::after{width:52px;height:46px;top:-24px;left:56px;}
+.c2{width:95px;height:33px;top:20%;left:-130px;animation:cf 23s linear infinite 11s;opacity:.65;}
+.c2::before{width:47px;height:42px;top:-23px;left:11px;}
+.c2::after{width:40px;height:34px;top:-17px;left:40px;}
+.c3{width:160px;height:52px;top:4%;left:-210px;animation:cf 37s linear infinite 6s;opacity:.55;}
+.c3::before{width:75px;height:68px;top:-38px;left:22px;}
+.c3::after{width:64px;height:55px;top:-30px;left:74px;}
+@keyframes cf{from{left:-220px;}to{left:110vw;}}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;align-items:center;}
+
+/* ══════════════ HOME ══════════════ */
+#screen-home{
+  background:linear-gradient(180deg,#87CEEB 0%,#B8E4F7 44%,#F5DFA0 44%,#E8C96A 100%);
+  padding-bottom:50px;justify-content:flex-start;
+}
+.home-sky{width:100%;padding:36px 20px 16px;text-align:center;}
+.game-title{font-size:clamp(2.2rem,8vw,3.8rem);font-weight:800;color:var(--white);
+  text-shadow:4px 4px 0 rgba(0,0,0,.1),0 0 40px rgba(255,220,60,.4);letter-spacing:-1px;line-height:1;}
+.game-title .yt{color:var(--sun);}
+.game-sub{font-size:.95rem;color:rgba(255,255,255,.92);margin-top:6px;font-weight:600;letter-spacing:1px;}
+.mascot-home{font-size:6.5rem;display:block;margin:14px auto 0;
+  animation:mfloat 3s ease-in-out infinite;filter:drop-shadow(0 12px 20px rgba(0,0,0,.15));}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-15px) rotate(3deg);}}
+.home-sand{width:100%;padding:18px 20px 30px;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.stats-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.stat-pill{background:white;border-radius:50px;padding:7px 16px;display:flex;align-items:center;
+  gap:6px;font-weight:700;font-size:.88rem;color:var(--ink);
+  box-shadow:0 4px 12px var(--shadow);border:3px solid rgba(0,0,0,.06);}
+.stat-pill .si{font-size:1.15rem;}
+.world-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--ink2);}
+
+/* LEVEL TRACK */
+.levels-scroll{width:100%;max-width:640px;overflow-x:auto;padding:10px 10px 20px;scrollbar-width:thin;}
+.levels-track{display:flex;align-items:center;gap:0;min-width:max-content;padding:4px 10px;}
+.level-connector{width:26px;height:5px;background:repeating-linear-gradient(90deg,var(--sand3) 0,var(--sand3) 6px,transparent 6px,transparent 12px);margin-bottom:22px;flex-shrink:0;}
+.level-node{display:flex;flex-direction:column;align-items:center;position:relative;}
+.level-btn{width:60px;height:60px;border-radius:50%;border:4px solid;font-family:var(--font);font-weight:800;font-size:1rem;
+  cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;justify-content:center;
+  flex-direction:column;line-height:1;position:relative;z-index:1;
+  box-shadow:0 6px 0 rgba(0,0,0,.15),0 8px 20px rgba(0,0,0,.1);}
+.level-btn:hover:not(.locked){transform:translateY(-5px) scale(1.08);}
+.level-btn:active:not(.locked){transform:translateY(1px);box-shadow:0 2px 0 rgba(0,0,0,.15);}
+.level-btn.unlocked{background:var(--sun);border-color:var(--sun2);color:var(--ink);}
+.level-btn.done{background:var(--mint);border-color:var(--mint2);color:white;}
+.level-btn.locked{background:#ccc;border-color:#aaa;color:#999;cursor:default;}
+.level-btn.boss{background:var(--coral);border-color:var(--coral2);color:white;}
+.level-btn.boss.locked{background:#ccc;border-color:#aaa;color:#999;}
+.level-emoji{font-size:1.3rem;}.level-num{font-size:.58rem;font-weight:700;opacity:.8;}
+.level-label{font-size:.6rem;font-weight:700;color:var(--ink2);margin-top:5px;text-align:center;max-width:66px;}
+.start-btn{background:var(--coral);border:none;border-bottom:5px solid var(--coral2);border-radius:50px;
+  padding:15px 44px;font-family:var(--font);font-size:1.35rem;font-weight:800;color:white;cursor:pointer;
+  letter-spacing:.5px;transition:all .15s;box-shadow:0 8px 24px rgba(255,107,107,.4);}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(255,107,107,.5);}
+.start-btn:active{transform:translateY(2px);border-bottom-width:2px;}
+
+/* ══════════════ GAME ══════════════ */
+#screen-game{
+  background:linear-gradient(180deg,#87CEEB 0%,#B8E4F7 50%,#F5DFA0 50%,#EDD280 100%);
+  padding:0 14px 40px;justify-content:flex-start;
+}
+.game-topbar{width:100%;max-width:580px;display:flex;align-items:center;gap:10px;padding:14px 0 10px;}
+.back-btn{background:white;border:3px solid rgba(0,0,0,.08);border-radius:50%;width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 4px 10px var(--shadow);transition:all .2s;flex-shrink:0;}
+.back-btn:hover{transform:scale(1.1);}
+.level-title-bar{flex:1;background:white;border-radius:50px;padding:8px 16px;font-weight:800;
+  font-size:.85rem;color:var(--ink);box-shadow:0 4px 10px var(--shadow);border:3px solid rgba(0,0,0,.06);}
+.lives-bar{display:flex;gap:3px;}
+.heart{font-size:1.3rem;transition:all .3s;}
+.heart.lost{filter:grayscale(1) opacity(.3);transform:scale(.8);}
+.game-progress-wrap{width:100%;max-width:580px;height:13px;background:rgba(255,255,255,.5);
+  border-radius:50px;margin-bottom:12px;overflow:hidden;border:2px solid rgba(255,255,255,.8);}
+.game-progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--mint),var(--teal));
+  transition:width .5s cubic-bezier(.34,1.56,.64,1);position:relative;}
+.game-progress-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:10px;
+  background:white;border-radius:50%;opacity:.6;}
+
+/* MASCOT ROW */
+.mascot-row{width:100%;max-width:580px;display:flex;align-items:flex-end;gap:10px;margin-bottom:8px;}
+.mascot-comp{font-size:3.2rem;display:inline-block;animation:midle 2.5s ease-in-out infinite;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.1));}
+@keyframes midle{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg) translateY(-4px);}}
+.mascot-comp.happy{animation:mhappy .6s ease;}
+@keyframes mhappy{0%{transform:scale(1);}30%{transform:scale(1.3) rotate(-10deg);}60%{transform:scale(1.2) rotate(10deg);}100%{transform:scale(1);}}
+.mascot-comp.sad{animation:msad .5s ease;}
+@keyframes msad{0%,100%{transform:rotate(0);}50%{transform:rotate(-15deg) scale(.9);}}
+.mascot-speech{background:white;border-radius:18px 18px 18px 4px;padding:9px 15px;font-size:.82rem;
+  font-weight:700;color:var(--ink);box-shadow:0 4px 14px var(--shadow);max-width:260px;line-height:1.4;
+  border:2px solid rgba(0,0,0,.05);animation:spop .3s ease;}
+@keyframes spop{from{transform:scale(.8) translateX(-10px);opacity:0;}to{transform:scale(1) translateX(0);opacity:1;}}
+
+/* QUESTION CARD */
+.question-card{width:100%;max-width:580px;background:white;border-radius:26px;padding:22px 20px 18px;
+  box-shadow:0 8px 0 rgba(0,0,0,.08),0 12px 32px var(--shadow);border:3px solid rgba(255,255,255,.8);
+  position:relative;overflow:hidden;animation:cdrop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes cdrop{from{opacity:0;transform:scale(.8) translateY(-20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.qtype-badge{display:inline-flex;align-items:center;gap:5px;border-radius:50px;padding:4px 13px;
+  font-size:.7rem;font-weight:700;margin-bottom:10px;letter-spacing:.5px;}
+.badge-letter{background:#E8F8FF;color:#2472A4;}
+.badge-harakat{background:#FFF3E8;color:#C86A00;}
+.badge-word{background:#EDFFF1;color:var(--mint2);}
+.badge-syllable{background:#F5E8FF;color:var(--purple2);}
+.badge-boss{background:#FFE8E8;color:var(--coral2);}
+.question-text{font-size:.95rem;font-weight:700;color:var(--ink2);margin-bottom:10px;line-height:1.5;}
+
+/* ARABIC DISPLAY */
+.arabic-big{font-family:var(--arabic);font-size:5rem;color:var(--ink);text-align:center;
+  line-height:1.2;margin:6px 0 14px;animation:apop .5s cubic-bezier(.34,1.56,.64,1);
+  display:block;cursor:default;}
+@keyframes apop{from{transform:scale(.3) rotate(-10deg);opacity:0;}to{transform:scale(1) rotate(0deg);opacity:1;}}
+.arabic-medium{font-family:var(--arabic);font-size:3.2rem;color:var(--ink);text-align:center;
+  line-height:1.3;margin:6px 0 12px;animation:apop .5s cubic-bezier(.34,1.56,.64,1);display:block;}
+.arabic-sm{font-family:var(--arabic);font-size:2rem;color:var(--ink);}
+
+/* SYLLABLE BUILDER */
+.syllable-display{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px;direction:rtl;}
+.syl-chip{background:#F0F4FF;border:2.5px solid #C8D4FF;border-radius:14px;padding:8px 16px;
+  font-family:var(--arabic);font-size:2.2rem;color:var(--ink);cursor:pointer;transition:all .2s;}
+.syl-chip:hover{background:#E0E8FF;border-color:var(--blue2);transform:scale(1.05);}
+.syl-chip.highlight{background:var(--sun);border-color:var(--sun2);animation:chipPop .3s ease;}
+@keyframes chipPop{0%{transform:scale(1);}50%{transform:scale(1.15);}100%{transform:scale(1.05);}}
+
+/* HARAKAT LEGEND */
+.harakat-legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;justify-content:center;}
+.hk-tag{padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:700;border:2px solid;}
+.hk-fatha{background:#FFF3E0;color:#E67E00;border-color:#FFD07A;}
+.hk-kasra{background:#E8F4FF;color:#2472A4;border-color:#90C4E8;}
+.hk-damma{background:#F0FFE8;color:var(--mint2);border-color:#A8E8B4;}
+.hk-sukun{background:#F5E8FF;color:var(--purple2);border-color:#D4A8FF;}
+.hk-shadda{background:#FFE8F0;color:var(--pink2);border-color:#FFB0C8;}
+.hk-tanwin{background:#E8F8FF;color:#1A7AB5;border-color:#80C8F0;}
+
+/* OPTIONS */
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px;}
+.options-grid.single{grid-template-columns:1fr;}
+.option-btn{padding:13px 10px;border-radius:16px;border:3px solid #e8e8e8;background:#FAFAFA;
+  font-family:var(--font);font-weight:700;font-size:.9rem;color:var(--ink);cursor:pointer;transition:all .15s;
+  position:relative;overflow:hidden;line-height:1.3;}
+.option-btn.arabic-opt{font-family:var(--arabic);font-size:2rem;padding:10px;}
+.option-btn:hover:not(:disabled){border-color:var(--teal);background:#F0FFFE;transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(78,205,196,.2);}
+.option-btn.correct{border-color:var(--mint);background:linear-gradient(135deg,#EDFFF1,#D4F7DA);
+  color:var(--mint2);animation:cbounce .4s ease;}
+@keyframes cbounce{0%{transform:scale(1);}40%{transform:scale(1.08);}100%{transform:scale(1);}}
+.option-btn.wrong{border-color:var(--coral);background:linear-gradient(135deg,#FFF0F0,#FFE0E0);
+  color:var(--coral2);animation:wshake .4s ease;}
+@keyframes wshake{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+.option-btn:disabled{cursor:default;}
+.fb-bubble{margin-top:12px;padding:11px 16px;border-radius:16px;font-weight:700;font-size:.9rem;
+  text-align:center;opacity:0;transform:scale(.8);transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;}
+.fb-bubble.show{opacity:1;transform:scale(1);}
+.fb-bubble.cfb{background:#EDFFF1;color:var(--mint2);border:2px solid #A8EDBA;}
+.fb-bubble.wfb{background:#FFF0F0;color:var(--coral2);border:2px solid #FFBABA;}
+.hear-btn{display:inline-flex;align-items:center;gap:5px;background:var(--sky2);border:2px solid rgba(135,206,235,.5);
+  border-radius:50px;padding:6px 16px;font-family:var(--font);font-weight:700;font-size:.78rem;
+  color:#2472A4;cursor:pointer;transition:all .2s;margin-bottom:4px;}
+.hear-btn:hover{background:var(--sky);transform:scale(1.04);}
+.next-game-btn{width:100%;max-width:580px;margin-top:12px;padding:15px;background:var(--teal);border:none;
+  border-bottom:5px solid var(--teal2);border-radius:16px;font-family:var(--font);font-size:1.15rem;
+  font-weight:800;color:white;cursor:pointer;transition:all .15s;display:none;letter-spacing:.3px;
+  box-shadow:0 6px 20px rgba(78,205,196,.3);}
+.next-game-btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(78,205,196,.4);}
+.next-game-btn:active{transform:translateY(2px);border-bottom-width:2px;}
+.next-game-btn.show{display:block;animation:btnpop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes btnpop{from{opacity:0;transform:scale(.8) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+/* RESULTS */
+#screen-results{background:linear-gradient(160deg,#FFD93D 0%,#FF9F43 50%,#FF6B6B 100%);justify-content:center;padding:40px 20px;}
+.results-card{background:white;border-radius:30px;padding:36px 28px;text-align:center;max-width:400px;width:100%;
+  box-shadow:0 16px 0 rgba(0,0,0,.1),0 20px 50px rgba(0,0,0,.2);border:3px solid rgba(255,255,255,.8);
+  animation:rpop .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes rpop{from{transform:scale(.5) rotate(-5deg);opacity:0;}to{transform:scale(1) rotate(0deg);opacity:1;}}
+.result-mascot{font-size:5.5rem;display:block;margin-bottom:10px;animation:mfloat 3s ease-in-out infinite;}
+.result-title{font-size:2rem;font-weight:800;color:var(--ink);letter-spacing:-.5px;margin-bottom:5px;}
+.result-sub{font-size:.87rem;color:var(--ink2);margin-bottom:20px;font-weight:600;}
+.result-stars{font-size:2.3rem;margin-bottom:18px;letter-spacing:4px;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:22px;}
+.rstat{background:#F8F8F8;border-radius:14px;padding:12px 6px;border:2px solid #eee;}
+.rstat-num{font-size:1.7rem;font-weight:800;color:var(--ink);display:block;line-height:1;}
+.rstat-label{font-size:.62rem;color:var(--ink2);text-transform:uppercase;letter-spacing:1px;margin-top:3px;display:block;}
+.result-btn{width:100%;padding:15px;border:none;border-radius:16px;font-family:var(--font);
+  font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .15s;margin-top:7px;}
+.btn-continue{background:var(--coral);border-bottom:4px solid var(--coral2);color:white;box-shadow:0 6px 20px rgba(255,107,107,.35);}
+.btn-replay{background:#F0F0F0;color:var(--ink2);border-bottom:4px solid #DDD;}
+.btn-continue:hover,.btn-replay:hover{transform:translateY(-2px);}
+
+/* FLOATING EMOJIS */
+.pop-star{position:fixed;font-size:1.7rem;pointer-events:none;z-index:999;animation:ps 1s ease-out forwards;}
+@keyframes ps{0%{transform:scale(0) rotate(0);opacity:1;}60%{transform:scale(1.4) rotate(20deg);opacity:1;}100%{transform:scale(.8) rotate(40deg) translateY(-80px);opacity:0;}}
+.coin-burst{position:fixed;font-size:1.4rem;z-index:999;pointer-events:none;animation:cf2 1s ease-out forwards;}
+@keyframes cf2{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0);}100%{opacity:0;transform:var(--ct) scale(.5) rotate(360deg);}}
+.bonus-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--sun);
+  border-radius:22px;padding:18px 36px;font-size:1.3rem;font-weight:800;color:var(--ink);z-index:998;
+  box-shadow:0 12px 40px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  text-align:center;pointer-events:none;border:4px solid var(--sun2);}
+.bonus-popup.show{transform:translate(-50%,-50%) scale(1);}
+
+/* WORD REVEAL */
+.word-breakdown{background:#F8F8FF;border-radius:14px;padding:12px;margin:8px 0;border:2px solid #E0E4FF;}
+.wb-row{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0;}
+.wb-arabic{font-family:var(--arabic);font-size:1.8rem;color:var(--ink);}
+.wb-arrow{color:var(--ink2);font-size:.9rem;}
+.wb-roman{font-weight:700;font-size:.95rem;color:var(--blue2);}
+.wb-meaning{font-size:.82rem;color:var(--ink2);font-weight:600;}
+
+/* MOBILE */
+@media(max-width:480px){
+  .arabic-big{font-size:3.5rem;}
+  .arabic-medium{font-size:2.5rem;}
+  .options-grid{gap:7px;}
+  .option-btn{font-size:.82rem;padding:11px 7px;}
+  .option-btn.arabic-opt{font-size:1.6rem;}
+  .level-btn{width:54px;height:54px;}
+  .game-title{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="bonus-popup" id="bonus-popup"></div>
+
+<!-- ═══════ HOME ═══════ -->
+<div class="screen active" id="screen-home">
+  <div class="home-sky">
+    <div class="game-title">Arabic <span class="yt">Quest</span> 🌙</div>
+    <div class="game-sub">All Letters · All Vowels · Words · Adventures!</div>
+    <span class="mascot-home">🧞</span>
+  </div>
+  <div class="home-sand">
+    <div class="stats-row">
+      <div class="stat-pill"><span class="si">⭐</span><span id="home-score">0</span> pts</div>
+      <div class="stat-pill"><span class="si">🪙</span><span id="home-coins">0</span> coins</div>
+      <div class="stat-pill"><span class="si">🔥</span><span id="home-streak">0</span> streak</div>
+    </div>
+    <div class="world-label">🗺️ Choose Your Level</div>
+    <div class="levels-scroll"><div class="levels-track" id="levels-track"></div></div>
+    <button class="start-btn" onclick="startLevel(currentLevel)">🚀 Start Adventure!</button>
+  </div>
+</div>
+
+<!-- ═══════ GAME ═══════ -->
+<div class="screen" id="screen-game">
+  <div class="game-topbar">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="level-title-bar" id="level-title-bar">Level 1</div>
+    <div class="lives-bar" id="lives-bar">
+      <span class="heart" id="h1">❤️</span>
+      <span class="heart" id="h2">❤️</span>
+      <span class="heart" id="h3">❤️</span>
+    </div>
+  </div>
+  <div class="game-progress-wrap">
+    <div class="game-progress-fill" id="game-progress-fill" style="width:0%"></div>
+  </div>
+  <div class="mascot-row">
+    <div class="mascot-comp" id="mascot">🧞</div>
+    <div class="mascot-speech" id="mascot-speech">Let's go! 🌟</div>
+  </div>
+  <div class="question-card" id="question-card">
+    <div class="qtype-badge" id="qtype-badge">🔤 Question</div>
+    <div class="question-text" id="question-text">What is this?</div>
+    <span id="arabic-display" class="arabic-big"></span>
+    <button class="hear-btn" id="hear-btn" onclick="hearCurrent()">🔊 Hear it</button>
+    <div id="extra-content"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="fb-bubble" id="fb-bubble"></div>
+  </div>
+  <button class="next-game-btn" id="next-btn" onclick="nextQuestion()">Next →</button>
+</div>
+
+<!-- ═══════ RESULTS ═══════ -->
+<div class="screen" id="screen-results">
+  <div class="results-card">
+    <span class="result-mascot" id="result-mascot">🧞</span>
+    <div class="result-title" id="result-title">Great!</div>
+    <div class="result-sub" id="result-sub">Level complete!</div>
+    <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+    <div class="result-stats">
+      <div class="rstat"><span class="rstat-num" id="res-correct">0</span><span class="rstat-label">Correct</span></div>
+      <div class="rstat"><span class="rstat-num" id="res-coins">0</span><span class="rstat-label">Coins</span></div>
+      <div class="rstat"><span class="rstat-num" id="res-streak">0</span><span class="rstat-label">Best Streak</span></div>
+    </div>
+    <button class="result-btn btn-continue" id="btn-next-level" onclick="continueNext()">Next Level 🚀</button>
+    <button class="result-btn btn-replay" onclick="replayLevel()" style="margin-top:6px">↩ Replay</button>
+    <button class="result-btn btn-replay" onclick="goHome()" style="margin-top:4px">🏠 Home</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// ████  MASTER DATA  ████
+// ══════════════════════════════════════════════════════
+
+// ALL 28 ARABIC LETTERS with full forms
+const ALL_LETTERS = [
+  {ar:'ا',name:'Alif',roman:'ā / a',sound:'a',note:'Only connects right. Long "a" sound.',
+   isolated:'ا',initial:'ا',medial:'ـا',final:'ـا',example:'أَسَد — lion'},
+  {ar:'ب',name:'Ba',roman:'b',sound:'b',note:'Like "b" in ball.',
+   isolated:'ب',initial:'بـ',medial:'ـبـ',final:'ـب',example:'بَاب — door'},
+  {ar:'ت',name:'Ta',roman:'t',sound:'t',note:'Like "t" in top.',
+   isolated:'ت',initial:'تـ',medial:'ـتـ',final:'ـت',example:'تُفَّاحَة — apple'},
+  {ar:'ث',name:'Tha',roman:'th',sound:'th',note:'Like "th" in think.',
+   isolated:'ث',initial:'ثـ',medial:'ـثـ',final:'ـث',example:'ثَعْلَب — fox'},
+  {ar:'ج',name:'Jim',roman:'j',sound:'j',note:'Like "j" in jump.',
+   isolated:'ج',initial:'جـ',medial:'ـجـ',final:'ـج',example:'جَمَل — camel'},
+  {ar:'ح',name:'Ha (heavy)',roman:'ḥ',sound:'h',note:'Breathy H from deep throat.',
+   isolated:'ح',initial:'حـ',medial:'ـحـ',final:'ـح',example:'حَوْت — whale'},
+  {ar:'خ',name:'Kha',roman:'kh',sound:'kh',note:'Like "ch" in Scottish loch.',
+   isolated:'خ',initial:'خـ',medial:'ـخـ',final:'ـخ',example:'خُبْز — bread'},
+  {ar:'د',name:'Dal',roman:'d',sound:'d',note:'Only connects right.',
+   isolated:'د',initial:'د',medial:'ـد',final:'ـد',example:'دَرْس — lesson'},
+  {ar:'ذ',name:'Dhal',roman:'dh',sound:'dh',note:'Like "th" in this.',
+   isolated:'ذ',initial:'ذ',medial:'ـذ',final:'ـذ',example:'ذَهَب — gold'},
+  {ar:'ر',name:'Ra',roman:'r',sound:'r',note:'Rolled r. Only connects right.',
+   isolated:'ر',initial:'ر',medial:'ـر',final:'ـر',example:'رَمْل — sand'},
+  {ar:'ز',name:'Zain',roman:'z',sound:'z',note:'Like "z" in zoo. Only connects right.',
+   isolated:'ز',initial:'ز',medial:'ـز',final:'ـز',example:'زَهْرَة — flower'},
+  {ar:'س',name:'Sin',roman:'s',sound:'s',note:'Like "s" in sun.',
+   isolated:'س',initial:'سـ',medial:'ـسـ',final:'ـس',example:'سَمَكَة — fish'},
+  {ar:'ش',name:'Shin',roman:'sh',sound:'sh',note:'Like "sh" in shore.',
+   isolated:'ش',initial:'شـ',medial:'ـشـ',final:'ـش',example:'شَمْس — sun'},
+  {ar:'ص',name:'Sad',roman:'ṣ',sound:'s',note:'Emphatic heavy s.',
+   isolated:'ص',initial:'صـ',medial:'ـصـ',final:'ـص',example:'صَبِيّ — boy'},
+  {ar:'ض',name:'Dad',roman:'ḍ',sound:'d',note:'Emphatic heavy d.',
+   isolated:'ض',initial:'ضـ',medial:'ـضـ',final:'ـض',example:'ضَوْء — light'},
+  {ar:'ط',name:'Ta (heavy)',roman:'ṭ',sound:'t',note:'Emphatic heavy t.',
+   isolated:'ط',initial:'طـ',medial:'ـطـ',final:'ـط',example:'طَائِر — bird'},
+  {ar:'ظ',name:'Dha',roman:'ẓ',sound:'dh',note:'Emphatic heavy dh.',
+   isolated:'ظ',initial:'ظـ',medial:'ـظـ',final:'ـظ',example:'ظِل — shadow'},
+  {ar:'ع',name:'Ain',roman:"'",sound:"'a",note:'Unique Arabic sound from throat.',
+   isolated:'ع',initial:'عـ',medial:'ـعـ',final:'ـع',example:'عَيْن — eye'},
+  {ar:'غ',name:'Ghain',roman:'gh',sound:'gh',note:'Like French "r" — gargling.',
+   isolated:'غ',initial:'غـ',medial:'ـغـ',final:'ـغ',example:'غُرْفَة — room'},
+  {ar:'ف',name:'Fa',roman:'f',sound:'f',note:'Like "f" in fun.',
+   isolated:'ف',initial:'فـ',medial:'ـفـ',final:'ـف',example:'فِيل — elephant'},
+  {ar:'ق',name:'Qaf',roman:'q',sound:'q',note:'Deep k from back of throat.',
+   isolated:'ق',initial:'قـ',medial:'ـقـ',final:'ـق',example:'قَمَر — moon'},
+  {ar:'ك',name:'Kaf',roman:'k',sound:'k',note:'Like "k" in king.',
+   isolated:'ك',initial:'كـ',medial:'ـكـ',final:'ـك',example:'كِتَاب — book'},
+  {ar:'ل',name:'Lam',roman:'l',sound:'l',note:'Like "l" in lamp.',
+   isolated:'ل',initial:'لـ',medial:'ـلـ',final:'ـل',example:'لَيْل — night'},
+  {ar:'م',name:'Mim',roman:'m',sound:'m',note:'Like "m" in moon.',
+   isolated:'م',initial:'مـ',medial:'ـمـ',final:'ـم',example:'مَاء — water'},
+  {ar:'ن',name:'Nun',roman:'n',sound:'n',note:'Like "n" in now.',
+   isolated:'ن',initial:'نـ',medial:'ـنـ',final:'ـن',example:'نَجْمَة — star'},
+  {ar:'ه',name:'Ha (light)',roman:'h',sound:'h',note:'Like "h" in hat.',
+   isolated:'ه',initial:'هـ',medial:'ـهـ',final:'ـه',example:'هِلَال — crescent'},
+  {ar:'و',name:'Waw',roman:'w / ū',sound:'w',note:'Only connects right. Also long "oo".',
+   isolated:'و',initial:'و',medial:'ـو',final:'ـو',example:'وَرْدَة — rose'},
+  {ar:'ي',name:'Ya',roman:'y / ī',sound:'y',note:'Also long "ee" sound.',
+   isolated:'ي',initial:'يـ',medial:'ـيـ',final:'ـي',example:'يَد — hand'},
+];
+
+// ALL HARAKAT (vowel marks)
+const ALL_HARAKAT = [
+  // FATHA (a sound) — 14 examples
+  {ar:'بَ',roman:'ba',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ba'},
+  {ar:'تَ',roman:'ta',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ta'},
+  {ar:'سَ',roman:'sa',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'sa'},
+  {ar:'كَ',roman:'ka',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ka'},
+  {ar:'مَ',roman:'ma',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ma'},
+  {ar:'نَ',roman:'na',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'na'},
+  {ar:'رَ',roman:'ra',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ra'},
+  {ar:'لَ',roman:'la',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'la'},
+  {ar:'دَ',roman:'da',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'da'},
+  {ar:'فَ',roman:'fa',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'fa'},
+  {ar:'جَ',roman:'ja',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ja'},
+  {ar:'هَ',roman:'ha',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ha'},
+  {ar:'وَ',roman:'wa',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'wa'},
+  {ar:'يَ',roman:'ya',mark:'Fatha',markDesc:'short "a"',color:'fatha',speak:'ya'},
+  // KASRA (i sound) — 10 examples
+  {ar:'بِ',roman:'bi',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'bi'},
+  {ar:'تِ',roman:'ti',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'ti'},
+  {ar:'كِ',roman:'ki',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'ki'},
+  {ar:'مِ',roman:'mi',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'mi'},
+  {ar:'نِ',roman:'ni',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'ni'},
+  {ar:'رِ',roman:'ri',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'ri'},
+  {ar:'لِ',roman:'li',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'li'},
+  {ar:'سِ',roman:'si',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'si'},
+  {ar:'فِ',roman:'fi',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'fi'},
+  {ar:'هِ',roman:'hi',mark:'Kasra',markDesc:'short "i"',color:'kasra',speak:'hi'},
+  // DAMMA (u sound) — 10 examples
+  {ar:'بُ',roman:'bu',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'bu'},
+  {ar:'تُ',roman:'tu',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'tu'},
+  {ar:'كُ',roman:'ku',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'ku'},
+  {ar:'مُ',roman:'mu',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'mu'},
+  {ar:'نُ',roman:'nu',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'nu'},
+  {ar:'سُ',roman:'su',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'su'},
+  {ar:'رُ',roman:'ru',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'ru'},
+  {ar:'لُ',roman:'lu',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'lu'},
+  {ar:'فُ',roman:'fu',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'fu'},
+  {ar:'جُ',roman:'ju',mark:'Damma',markDesc:'short "u"',color:'damma',speak:'ju'},
+  // SUKUN (no vowel) — 6 examples
+  {ar:'بْ',roman:'b (no vowel)',mark:'Sukun',markDesc:'no vowel',color:'sukun',speak:'b'},
+  {ar:'تْ',roman:'t (no vowel)',mark:'Sukun',markDesc:'no vowel',color:'sukun',speak:'t'},
+  {ar:'كْ',roman:'k (no vowel)',mark:'Sukun',markDesc:'no vowel',color:'sukun',speak:'k'},
+  {ar:'مْ',roman:'m (no vowel)',mark:'Sukun',markDesc:'no vowel',color:'sukun',speak:'m'},
+  {ar:'نْ',roman:'n (no vowel)',mark:'Sukun',markDesc:'no vowel',color:'sukun',speak:'n'},
+  {ar:'لْ',roman:'l (no vowel)',mark:'Sukun',markDesc:'no vowel',color:'sukun',speak:'l'},
+  // SHADDA (doubled) — 6 examples
+  {ar:'بَّ',roman:"bb (doubled)",mark:'Shadda',markDesc:'doubled consonant',color:'shadda',speak:'bb'},
+  {ar:'سَّ',roman:"ss (doubled)",mark:'Shadda',markDesc:'doubled consonant',color:'shadda',speak:'ss'},
+  {ar:'نَّ',roman:"nn (doubled)",mark:'Shadda',markDesc:'doubled consonant',color:'shadda',speak:'nn'},
+  {ar:'لَّ',roman:"ll (doubled)",mark:'Shadda',markDesc:'doubled consonant',color:'shadda',speak:'ll'},
+  {ar:'مَّ',roman:"mm (doubled)",mark:'Shadda',markDesc:'doubled consonant',color:'shadda',speak:'mm'},
+  {ar:'رَّ',roman:"rr (doubled)",mark:'Shadda',markDesc:'doubled consonant',color:'shadda',speak:'rr'},
+  // TANWIN (n-sound endings) — 6 examples
+  {ar:'كِتَابٌ',roman:'kitaabun',mark:'Tanwin Damma',markDesc:'-un ending',color:'tanwin',speak:'kitaabun'},
+  {ar:'بَيْتٌ',roman:'baytun',mark:'Tanwin Damma',markDesc:'-un ending',color:'tanwin',speak:'baytun'},
+  {ar:'كِتَابًا',roman:'kitaaban',mark:'Tanwin Fatha',markDesc:'-an ending',color:'tanwin',speak:'kitaaban'},
+  {ar:'وَلَدًا',roman:'waladan',mark:'Tanwin Fatha',markDesc:'-an ending',color:'tanwin',speak:'waladan'},
+  {ar:'كِتَابٍ',roman:'kitaabin',mark:'Tanwin Kasra',markDesc:'-in ending',color:'tanwin',speak:'kitaabin'},
+  {ar:'بَيْتٍ',roman:'baytin',mark:'Tanwin Kasra',markDesc:'-in ending',color:'tanwin',speak:'baytin'},
+];
+
+// 2-LETTER SYLLABLE WORDS (CVC / CV patterns — beginner building blocks)
+const TWO_LETTER_SYLLABLES = [
+  // Fatha + letter
+  {ar:'بَا',roman:'baa',meaning:'(long a with ba)',type:'syllable',color:'fatha'},
+  {ar:'مَا',roman:'maa',meaning:'what / water',type:'syllable',color:'fatha'},
+  {ar:'لَا',roman:'laa',meaning:'no',type:'syllable',color:'fatha'},
+  {ar:'يَا',roman:'yaa',meaning:'O! (calling)',type:'syllable',color:'fatha'},
+  {ar:'هَا',roman:'haa',meaning:'here is',type:'syllable',color:'fatha'},
+  {ar:'دَا',roman:'daa',meaning:'this (spoken)',type:'syllable',color:'fatha'},
+  // Short vowel syllables — 2 letter combinations
+  {ar:'بَتَ',roman:'ba-ta',meaning:'syllable: ba+ta',type:'2syllable',color:'fatha'},
+  {ar:'كَتَ',roman:'ka-ta',meaning:'syllable: ka+ta',type:'2syllable',color:'fatha'},
+  {ar:'سَمَ',roman:'sa-ma',meaning:'syllable: sa+ma',type:'2syllable',color:'fatha'},
+  {ar:'رَجَ',roman:'ra-ja',meaning:'syllable: ra+ja',type:'2syllable',color:'fatha'},
+  {ar:'بِنِ',roman:'bi-ni',meaning:'syllable: bi+ni',type:'2syllable',color:'kasra'},
+  {ar:'كِتِ',roman:'ki-ti',meaning:'syllable: ki+ti',type:'2syllable',color:'kasra'},
+  {ar:'بُنُ',roman:'bu-nu',meaning:'syllable: bu+nu',type:'2syllable',color:'damma'},
+  {ar:'كُتُ',roman:'ku-tu',meaning:'syllable: ku+tu',type:'2syllable',color:'damma'},
+  // Short real 2-letter words
+  {ar:'أَب',roman:"'ab",meaning:'father',type:'word2',color:'fatha'},
+  {ar:'أُم',roman:"'um",meaning:'mother',type:'word2',color:'damma'},
+  {ar:'يَد',roman:'yad',meaning:'hand',type:'word2',color:'fatha'},
+  {ar:'دَم',roman:'dam',meaning:'blood',type:'word2',color:'fatha'},
+  {ar:'فَم',roman:'fam',meaning:'mouth',type:'word2',color:'fatha'},
+  {ar:'لَب',roman:'lab',meaning:'heart (poetic)',type:'word2',color:'fatha'},
+  {ar:'رَب',roman:'rab',meaning:'Lord',type:'word2',color:'fatha'},
+  {ar:'نَم',roman:'nam',meaning:'sleep! (command)',type:'word2',color:'fatha'},
+  {ar:'قِف',roman:'qif',meaning:'stop!',type:'word2',color:'kasra'},
+  {ar:'خُذ',roman:'khudh',meaning:'take!',type:'word2',color:'damma'},
+];
+
+// 150+ FULL WORDS with harakat
+const ALL_WORDS = [
+  // ANIMALS
+  {ar:'كَلْب',english:'Dog',phonetic:'kalb',category:'🐾 Animals',syllables:['كَلْب'],rom:['kalb']},
+  {ar:'قِطَّة',english:'Cat',phonetic:'qiṭṭa',category:'🐾 Animals',syllables:['قِطَّ','ة'],rom:['qiṭ-ṭa','']},
+  {ar:'أَسَد',english:'Lion',phonetic:"'asad",category:'🐾 Animals',syllables:['أَسَ','د'],rom:['a-sa','d']},
+  {ar:'نَمِر',english:'Tiger',phonetic:'namir',category:'🐾 Animals',syllables:['نَمِ','ر'],rom:['na-mi','r']},
+  {ar:'فِيل',english:'Elephant',phonetic:'fiil',category:'🐾 Animals',syllables:['فِيل'],rom:['fiil']},
+  {ar:'حِصَان',english:'Horse',phonetic:'ḥiṣaan',category:'🐾 Animals',syllables:['حِصَا','ن'],rom:['ḥi-ṣaa','n']},
+  {ar:'بَقَرَة',english:'Cow',phonetic:'baqara',category:'🐾 Animals',syllables:['بَقَ','رَة'],rom:['ba-qa','ra']},
+  {ar:'دَجَاجَة',english:'Chicken',phonetic:'dajāja',category:'🐾 Animals',syllables:['دَجَا','جَة'],rom:['da-jaa','ja']},
+  {ar:'طَائِر',english:'Bird',phonetic:'ṭāʾir',category:'🐾 Animals',syllables:['طَائِ','ر'],rom:['ṭaa-i','r']},
+  {ar:'سَمَكَة',english:'Fish',phonetic:'samaka',category:'🐾 Animals',syllables:['سَمَ','كَة'],rom:['sa-ma','ka']},
+  {ar:'أَرْنَب',english:'Rabbit',phonetic:"'arnab",category:'🐾 Animals',syllables:['أَرْنَ','ب'],rom:['ar-na','b']},
+  {ar:'فَأْر',english:'Mouse',phonetic:"fa'r",category:'🐾 Animals',syllables:['فَأْر'],rom:["fa'r"]},
+  {ar:'ذِئْب',english:'Wolf',phonetic:'dhiʾb',category:'🐾 Animals',syllables:['ذِئْب'],rom:["dhi'b"]},
+  {ar:'ثَعْلَب',english:'Fox',phonetic:"tha'lab",category:'🐾 Animals',syllables:['ثَعْلَ','ب'],rom:["tha'-la",'b']},
+  {ar:'جَمَل',english:'Camel',phonetic:'jamal',category:'🐾 Animals',syllables:['جَمَ','ل'],rom:['ja-ma','l']},
+  {ar:'قِرْد',english:'Monkey',phonetic:'qird',category:'🐾 Animals',syllables:['قِرْد'],rom:['qird']},
+  {ar:'بَطَّة',english:'Duck',phonetic:'baṭṭa',category:'🐾 Animals',syllables:['بَطَّ','ة'],rom:['baṭ-ṭa','']},
+  {ar:'فَرَاشَة',english:'Butterfly',phonetic:'farāsha',category:'🐾 Animals',syllables:['فَرَا','شَة'],rom:['fa-raa','sha']},
+  // NATURE
+  {ar:'شَمْس',english:'Sun',phonetic:'shams',category:'🌿 Nature',syllables:['شَمْس'],rom:['shams']},
+  {ar:'قَمَر',english:'Moon',phonetic:'qamar',category:'🌿 Nature',syllables:['قَمَ','ر'],rom:['qa-ma','r']},
+  {ar:'نَجْمَة',english:'Star',phonetic:'najma',category:'🌿 Nature',syllables:['نَجْمَ','ة'],rom:['naj-ma','']},
+  {ar:'سَمَاء',english:'Sky',phonetic:'samāʾ',category:'🌿 Nature',syllables:['سَمَا','ء'],rom:['sa-maa','']},
+  {ar:'بَحْر',english:'Sea',phonetic:'baḥr',category:'🌿 Nature',syllables:['بَحْر'],rom:['baḥr']},
+  {ar:'نَهْر',english:'River',phonetic:'nahr',category:'🌿 Nature',syllables:['نَهْر'],rom:['nahr']},
+  {ar:'جَبَل',english:'Mountain',phonetic:'jabal',category:'🌿 Nature',syllables:['جَبَ','ل'],rom:['ja-ba','l']},
+  {ar:'صَحْرَاء',english:'Desert',phonetic:'ṣaḥrāʾ',category:'🌿 Nature',syllables:['صَحْرَا','ء'],rom:['ṣaḥ-raa','']},
+  {ar:'رَمْل',english:'Sand',phonetic:'raml',category:'🌿 Nature',syllables:['رَمْل'],rom:['raml']},
+  {ar:'مَاء',english:'Water',phonetic:'māʾ',category:'🌿 Nature',syllables:['مَاء'],rom:['maa']},
+  {ar:'نَار',english:'Fire',phonetic:'nār',category:'🌿 Nature',syllables:['نَار'],rom:['naar']},
+  {ar:'هَوَاء',english:'Air',phonetic:'hawāʾ',category:'🌿 Nature',syllables:['هَوَا','ء'],rom:['ha-waa','']},
+  {ar:'شَجَرَة',english:'Tree',phonetic:'shajara',category:'🌿 Nature',syllables:['شَجَ','رَة'],rom:['sha-ja','ra']},
+  {ar:'زَهْرَة',english:'Flower',phonetic:'zahra',category:'🌿 Nature',syllables:['زَهْرَ','ة'],rom:['zah-ra','']},
+  {ar:'عُشْب',english:'Grass',phonetic:"'ushb",category:'🌿 Nature',syllables:['عُشْب'],rom:["'ushb"]},
+  {ar:'مَطَر',english:'Rain',phonetic:'maṭar',category:'🌿 Nature',syllables:['مَطَ','ر'],rom:['ma-ṭa','r']},
+  {ar:'ثَلْج',english:'Snow',phonetic:'thalj',category:'🌿 Nature',syllables:['ثَلْج'],rom:['thalj']},
+  {ar:'رِيح',english:'Wind',phonetic:'rīḥ',category:'🌿 Nature',syllables:['رِيح'],rom:['riiḥ']},
+  // BODY PARTS
+  {ar:'رَأْس',english:'Head',phonetic:"ra's",category:'👤 Body',syllables:['رَأْس'],rom:["ra's"]},
+  {ar:'عَيْن',english:'Eye',phonetic:"'ayn",category:'👤 Body',syllables:['عَيْن'],rom:["'ayn"]},
+  {ar:'أُذُن',english:'Ear',phonetic:"'udhun",category:'👤 Body',syllables:['أُذُ','ن'],rom:["'u-dhu",'n']},
+  {ar:'أَنْف',english:'Nose',phonetic:"'anf",category:'👤 Body',syllables:['أَنْف'],rom:["'anf"]},
+  {ar:'فَم',english:'Mouth',phonetic:'fam',category:'👤 Body',syllables:['فَم'],rom:['fam']},
+  {ar:'يَد',english:'Hand',phonetic:'yad',category:'👤 Body',syllables:['يَد'],rom:['yad']},
+  {ar:'رِجْل',english:'Leg / Foot',phonetic:'rijl',category:'👤 Body',syllables:['رِجْل'],rom:['rijl']},
+  {ar:'قَلْب',english:'Heart',phonetic:'qalb',category:'👤 Body',syllables:['قَلْب'],rom:['qalb']},
+  {ar:'ظَهْر',english:'Back',phonetic:'ẓahr',category:'👤 Body',syllables:['ظَهْر'],rom:['ẓahr']},
+  {ar:'بَطْن',english:'Stomach',phonetic:'baṭn',category:'👤 Body',syllables:['بَطْن'],rom:['baṭn']},
+  {ar:'أَسْنَان',english:'Teeth',phonetic:"'asnaan",category:'👤 Body',syllables:['أَسْنَا','ن'],rom:["'as-naa",'n']},
+  {ar:'شَعْر',english:'Hair',phonetic:"sha'r",category:'👤 Body',syllables:['شَعْر'],rom:["sha'r"]},
+  // FAMILY
+  {ar:'أُم',english:'Mother',phonetic:"'umm",category:'👨‍👩‍👧 Family',syllables:['أُم'],rom:["'umm"]},
+  {ar:'أَب',english:'Father',phonetic:"'ab",category:'👨‍👩‍👧 Family',syllables:['أَب'],rom:["'ab"]},
+  {ar:'أَخ',english:'Brother',phonetic:"'akh",category:'👨‍👩‍👧 Family',syllables:['أَخ'],rom:["'akh"]},
+  {ar:'أُخْت',english:'Sister',phonetic:"'ukht",category:'👨‍👩‍👧 Family',syllables:['أُخْت'],rom:["'ukht"]},
+  {ar:'جَدّ',english:'Grandfather',phonetic:'jadd',category:'👨‍👩‍👧 Family',syllables:['جَدّ'],rom:['jadd']},
+  {ar:'جَدَّة',english:'Grandmother',phonetic:'jadda',category:'👨‍👩‍👧 Family',syllables:['جَدَّ','ة'],rom:['jad-da','']},
+  {ar:'عَمّ',english:'Uncle (dad side)',phonetic:"'amm",category:'👨‍👩‍👧 Family',syllables:['عَمّ'],rom:["'amm"]},
+  {ar:'خَال',english:'Uncle (mom side)',phonetic:'khāl',category:'👨‍👩‍👧 Family',syllables:['خَال'],rom:['khaal']},
+  {ar:'وَلَد',english:'Boy / Son',phonetic:'walad',category:'👨‍👩‍👧 Family',syllables:['وَلَ','د'],rom:['wa-la','d']},
+  {ar:'بِنْت',english:'Girl / Daughter',phonetic:'bint',category:'👨‍👩‍👧 Family',syllables:['بِنْت'],rom:['bint']},
+  // FOOD & DRINK
+  {ar:'خُبْز',english:'Bread',phonetic:'khubz',category:'🍞 Food',syllables:['خُبْز'],rom:['khubz']},
+  {ar:'لَحْم',english:'Meat',phonetic:'laḥm',category:'🍞 Food',syllables:['لَحْم'],rom:['laḥm']},
+  {ar:'تُفَّاحَة',english:'Apple',phonetic:'tuffāḥa',category:'🍞 Food',syllables:['تُفَّا','حَة'],rom:['tuf-faa','ḥa']},
+  {ar:'مَوْز',english:'Banana',phonetic:'mawz',category:'🍞 Food',syllables:['مَوْز'],rom:['mawz']},
+  {ar:'عِنَب',english:'Grapes',phonetic:"'inab",category:'🍞 Food',syllables:['عِنَ','ب'],rom:["'i-na",'b']},
+  {ar:'رُمَّان',english:'Pomegranate',phonetic:'rummān',category:'🍞 Food',syllables:['رُمَّا','ن'],rom:['rum-maa','n']},
+  {ar:'حَلِيب',english:'Milk',phonetic:'ḥalīb',category:'🍞 Food',syllables:['حَلِي','ب'],rom:['ḥa-lii','b']},
+  {ar:'شَاي',english:'Tea',phonetic:'shāy',category:'🍞 Food',syllables:['شَاي'],rom:['shaay']},
+  {ar:'قَهْوَة',english:'Coffee',phonetic:'qahwa',category:'🍞 Food',syllables:['قَهْوَ','ة'],rom:['qah-wa','']},
+  {ar:'سُكَّر',english:'Sugar',phonetic:'sukkar',category:'🍞 Food',syllables:['سُكَّ','ر'],rom:['suk-ka','r']},
+  {ar:'مِلْح',english:'Salt',phonetic:'milḥ',category:'🍞 Food',syllables:['مِلْح'],rom:['milḥ']},
+  {ar:'أَرُز',english:'Rice',phonetic:"'aruzz",category:'🍞 Food',syllables:['أَرُ','ز'],rom:["'a-ru",'z']},
+  {ar:'بَيْضَة',english:'Egg',phonetic:'bayḍa',category:'🍞 Food',syllables:['بَيْضَ','ة'],rom:['bay-ḍa','']},
+  {ar:'جُبْن',english:'Cheese',phonetic:'jubn',category:'🍞 Food',syllables:['جُبْن'],rom:['jubn']},
+  // HOME & OBJECTS
+  {ar:'بَيْت',english:'House',phonetic:'bayt',category:'🏠 Home',syllables:['بَيْت'],rom:['bayt']},
+  {ar:'غُرْفَة',english:'Room',phonetic:'ghurfa',category:'🏠 Home',syllables:['غُرْفَ','ة'],rom:['ghur-fa','']},
+  {ar:'بَاب',english:'Door',phonetic:'bāb',category:'🏠 Home',syllables:['بَاب'],rom:['baab']},
+  {ar:'نَافِذَة',english:'Window',phonetic:'nāfidhа',category:'🏠 Home',syllables:['نَافِ','ذَة'],rom:['naa-fi','dha']},
+  {ar:'كُرْسِي',english:'Chair',phonetic:'kursī',category:'🏠 Home',syllables:['كُرْسِ','ي'],rom:['kur-si','i']},
+  {ar:'طَاوِلَة',english:'Table',phonetic:'ṭāwila',category:'🏠 Home',syllables:['طَاوِ','لَة'],rom:['ṭaa-wi','la']},
+  {ar:'سَرِير',english:'Bed',phonetic:'sarīr',category:'🏠 Home',syllables:['سَرِي','ر'],rom:['sa-rii','r']},
+  {ar:'مِفْتَاح',english:'Key',phonetic:'miftāḥ',category:'🏠 Home',syllables:['مِفْتَا','ح'],rom:['mif-taa','ḥ']},
+  {ar:'كِتَاب',english:'Book',phonetic:'kitāb',category:'🏠 Home',syllables:['كِتَا','ب'],rom:['ki-taa','b']},
+  {ar:'قَلَم',english:'Pen',phonetic:'qalam',category:'🏠 Home',syllables:['قَلَ','م'],rom:['qa-la','m']},
+  {ar:'مَدْرَسَة',english:'School',phonetic:'madrasa',category:'🏠 Home',syllables:['مَدْرَ','سَة'],rom:['mad-ra','sa']},
+  {ar:'كُتُب',english:'Books',phonetic:'kutub',category:'🏠 Home',syllables:['كُتُ','ب'],rom:['ku-tu','b']},
+  // COLORS
+  {ar:'أَحْمَر',english:'Red',phonetic:"'aḥmar",category:'🎨 Colors',syllables:['أَحْمَ','ر'],rom:["'aḥ-ma",'r']},
+  {ar:'أَزْرَق',english:'Blue',phonetic:"'azraq",category:'🎨 Colors',syllables:['أَزْرَ','ق'],rom:["'az-ra",'q']},
+  {ar:'أَخْضَر',english:'Green',phonetic:"'akhḍar",category:'🎨 Colors',syllables:['أَخْضَ','ر'],rom:["'akh-ḍa",'r']},
+  {ar:'أَصْفَر',english:'Yellow',phonetic:"'aṣfar",category:'🎨 Colors',syllables:['أَصْفَ','ر'],rom:["'aṣ-fa",'r']},
+  {ar:'أَبْيَض',english:'White',phonetic:"'abyaḍ",category:'🎨 Colors',syllables:['أَبْيَ','ض'],rom:["'ab-ya",'ḍ']},
+  {ar:'أَسْوَد',english:'Black',phonetic:"'aswad",category:'🎨 Colors',syllables:['أَسْوَ','د'],rom:["'as-wa",'d']},
+  {ar:'بُرْتُقَالِي',english:'Orange',phonetic:'burtuqālī',category:'🎨 Colors',syllables:['بُرْتُقَا','لِي'],rom:['bur-tu-qaa','lii']},
+  {ar:'وَرْدِي',english:'Pink',phonetic:'wardī',category:'🎨 Colors',syllables:['وَرْدِ','ي'],rom:['war-di','i']},
+  // GREETINGS & BASICS
+  {ar:'مَرْحَبًا',english:'Hello',phonetic:'marḥaban',category:'👋 Greetings',syllables:['مَرْحَبًا'],rom:['marḥaban']},
+  {ar:'شُكْرًا',english:'Thank you',phonetic:'shukran',category:'👋 Greetings',syllables:['شُكْرًا'],rom:['shukran']},
+  {ar:'نَعَم',english:'Yes',phonetic:"na'am",category:'👋 Greetings',syllables:['نَعَ','م'],rom:["na-'a",'m']},
+  {ar:'لَا',english:'No',phonetic:'lā',category:'👋 Greetings',syllables:['لَا'],rom:['laa']},
+  {ar:'مِنْ فَضْلِك',english:'Please',phonetic:'min faḍlik',category:'👋 Greetings',syllables:['مِنْ','فَضْلِك'],rom:['min','faḍlik']},
+  {ar:'آسِف',english:'Sorry',phonetic:"'āsif",category:'👋 Greetings',syllables:['آسِ','ف'],rom:['aa-si','f']},
+  {ar:'مَعَ السَّلَامَة',english:'Goodbye',phonetic:"ma'a s-salāma",category:'👋 Greetings',syllables:['مَعَ','السَّلَامَة'],rom:["ma'a","s-salaa-ma"]},
+  {ar:'أَهْلًا',english:'Welcome',phonetic:"'ahlan",category:'👋 Greetings',syllables:['أَهْلًا'],rom:["'ahlan"]},
+  // NUMBERS (words)
+  {ar:'وَاحِد',english:'One',phonetic:'wāḥid',category:'🔢 Numbers',syllables:['وَاحِ','د'],rom:['waa-ḥi','d']},
+  {ar:'اثْنَان',english:'Two',phonetic:'ithnān',category:'🔢 Numbers',syllables:['اثْنَا','ن'],rom:['ith-naa','n']},
+  {ar:'ثَلَاثَة',english:'Three',phonetic:'thalātha',category:'🔢 Numbers',syllables:['ثَلَا','ثَة'],rom:['tha-laa','tha']},
+  {ar:'أَرْبَعَة',english:'Four',phonetic:"'arba'a",category:'🔢 Numbers',syllables:['أَرْبَعَ','ة'],rom:["'ar-ba-'a",'']},
+  {ar:'خَمْسَة',english:'Five',phonetic:'khamsa',category:'🔢 Numbers',syllables:['خَمْسَ','ة'],rom:['kham-sa','']},
+  {ar:'سِتَّة',english:'Six',phonetic:'sitta',category:'🔢 Numbers',syllables:['سِتَّ','ة'],rom:['sit-ta','']},
+  {ar:'سَبْعَة',english:'Seven',phonetic:"sab'a",category:'🔢 Numbers',syllables:['سَبْعَ','ة'],rom:["sab-'a",'']},
+  {ar:'ثَمَانِيَة',english:'Eight',phonetic:'thamāniya',category:'🔢 Numbers',syllables:['ثَمَانِ','يَة'],rom:['tha-maa-ni','ya']},
+  {ar:'تِسْعَة',english:'Nine',phonetic:"tis'a",category:'🔢 Numbers',syllables:['تِسْعَ','ة'],rom:["tis-'a",'']},
+  {ar:'عَشَرَة',english:'Ten',phonetic:"'ashara",category:'🔢 Numbers',syllables:['عَشَرَ','ة'],rom:["'a-sha-ra",'']},
+];
+
+// LEVEL DEFINITIONS
+const LEVELS = [
+  // Letters
+  {id:1,name:'Letters A–J',icon:'🔤',type:'letter-name',color:'#4ECDC4',qs:7,
+   desc:'Learn the first 10 letters',data:ALL_LETTERS.slice(0,10)},
+  {id:2,name:'Letters K–S',icon:'🔠',type:'letter-name',color:'#FFD93D',qs:7,
+   desc:'Learn letters 11–18',data:ALL_LETTERS.slice(10,18)},
+  {id:3,name:'Letters T–Y',icon:'🌙',type:'letter-name',color:'#C77DFF',qs:7,
+   desc:'Learn the last 10 letters',data:ALL_LETTERS.slice(18,28)},
+  {id:4,name:'All Letters',icon:'⭐',type:'letter-name',color:'#FF9F43',qs:8,
+   desc:'Quiz on all 28 letters!',data:ALL_LETTERS},
+  {id:5,name:'Sounds Quiz',icon:'🔊',type:'letter-sound',color:'#5BA4CF',qs:7,
+   desc:'Match the letter to its sound',data:ALL_LETTERS},
+  // Harakat
+  {id:6,name:'Fatha (a)',icon:'◌َ',type:'harakat-id',color:'#FFB347',qs:7,
+   desc:'Learn the short "a" vowel mark',data:ALL_HARAKAT.filter(h=>h.mark==='Fatha')},
+  {id:7,name:'Kasra (i)',icon:'◌ِ',type:'harakat-id',color:'#87CEEB',qs:7,
+   desc:'Learn the short "i" vowel mark',data:ALL_HARAKAT.filter(h=>h.mark==='Kasra')},
+  {id:8,name:'Damma (u)',icon:'◌ُ',type:'harakat-id',color:'#6BCB77',qs:7,
+   desc:'Learn the short "u" vowel mark',data:ALL_HARAKAT.filter(h=>h.mark==='Damma')},
+  {id:9,name:'Sukun & Shadda',icon:'◌ْ',type:'harakat-id',color:'#C77DFF',qs:6,
+   desc:'Sukun (no vowel) and Shadda (doubled)',data:ALL_HARAKAT.filter(h=>h.mark==='Sukun'||h.mark==='Shadda')},
+  {id:10,name:'Tanwin',icon:'◌ٌ',type:'harakat-id',color:'#FF85A1',qs:6,
+   desc:'Learn the -un -an -in endings',data:ALL_HARAKAT.filter(h=>h.mark.includes('Tanwin'))},
+  {id:11,name:'Harakat Boss',icon:'🏅',type:'harakat-full',color:'#FF6B6B',qs:9,boss:true,
+   desc:'All vowel marks — BOSS ROUND!',data:ALL_HARAKAT},
+  // 2-letter syllables
+  {id:12,name:'2-Letter Syllables',icon:'🔡',type:'syllable',color:'#4ECDC4',qs:8,
+   desc:'Build words from 2-letter blocks',data:TWO_LETTER_SYLLABLES},
+  // Words by category
+  {id:13,name:'Animals 🐾',icon:'🐘',type:'word',color:'#6BCB77',qs:8,
+   desc:'Learn animal words',data:ALL_WORDS.filter(w=>w.category.includes('Animal'))},
+  {id:14,name:'Nature 🌿',icon:'🌊',type:'word',color:'#5BA4CF',qs:8,
+   desc:'Nature and environment words',data:ALL_WORDS.filter(w=>w.category.includes('Nature'))},
+  {id:15,name:'Body Parts 👤',icon:'🤲',type:'word',color:'#FF9F43',qs:7,
+   desc:'Parts of the human body',data:ALL_WORDS.filter(w=>w.category.includes('Body'))},
+  {id:16,name:'Family 👨‍👩‍👧',icon:'👪',type:'word',color:'#FF85A1',qs:7,
+   desc:'Family member words',data:ALL_WORDS.filter(w=>w.category.includes('Family'))},
+  {id:17,name:'Food & Drink 🍞',icon:'🍎',type:'word',color:'#FFB347',qs:8,
+   desc:'Yummy food words!',data:ALL_WORDS.filter(w=>w.category.includes('Food'))},
+  {id:18,name:'Home & Objects',icon:'🏠',type:'word',color:'#C77DFF',qs:8,
+   desc:'Around the house',data:ALL_WORDS.filter(w=>w.category.includes('Home'))},
+  {id:19,name:'Colors 🎨',icon:'🌈',type:'word',color:'#FF6B6B',qs:7,
+   desc:'Learn color words',data:ALL_WORDS.filter(w=>w.category.includes('Color'))},
+  {id:20,name:'Greetings 👋',icon:'✋',type:'word',color:'#4ECDC4',qs:6,
+   desc:'Say hello and goodbye!',data:ALL_WORDS.filter(w=>w.category.includes('Greeting'))},
+  {id:21,name:'Numbers 🔢',icon:'🔢',type:'word',color:'#FFD93D',qs:8,
+   desc:'Count in Arabic!',data:ALL_WORDS.filter(w=>w.category.includes('Number'))},
+  // Mixed & Boss
+  {id:22,name:'Mix: All Words',icon:'📚',type:'word',color:'#5BA4CF',qs:10,
+   desc:'Random words from all categories!',data:ALL_WORDS},
+  {id:23,name:'Syllable Builder',icon:'🧩',type:'syllable-build',color:'#FF85A1',qs:8,
+   desc:'Assemble words from syllables',data:ALL_WORDS.filter(w=>w.syllables.length>1)},
+  {id:24,name:'⚔️ GRAND FINALE',icon:'👑',type:'mixed-all',color:'#FF6B6B',qs:12,boss:true,
+   desc:'Everything — FINAL BOSS!',data:[...ALL_WORDS,...ALL_LETTERS]},
+];
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+let gs = {
+  score:0,coins:0,streak:0,bestStreak:0,lives:3,
+  currentLevel:0,qIndex:0,questions:[],correct:0,sessionCoins:0,
+  levelsDone:new Set(),
+};
+let currentLevel = 0, currentQ = null;
+
+try {
+  const s = JSON.parse(localStorage.getItem('aqfull')||'{}');
+  if(s.score) gs.score=s.score;
+  if(s.coins) gs.coins=s.coins;
+  if(s.streak) gs.streak=s.streak;
+  if(s.levelsDone) gs.levelsDone=new Set(s.levelsDone);
+} catch(e){}
+
+function save(){
+  try{ localStorage.setItem('aqfull',JSON.stringify({score:gs.score,coins:gs.coins,streak:gs.streak,levelsDone:[...gs.levelsDone]})); }catch(e){}
+}
+
+// ══════════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════════
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5);}
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function pick(arr,n){return shuffle(arr).slice(0,n);}
+
+function speak(text,rate=0.8){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ar-SA';u.rate=rate;
+  window.speechSynthesis.speak(u);
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function popStar(x,y){
+  ['⭐','🌟','✨','💫','🎉'].slice(0,3).forEach((_,i)=>{
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='pop-star';el.textContent=rand(['⭐','🌟','✨','💫']);
+      el.style.left=(x-20+Math.random()*40)+'px';el.style.top=(y-20+Math.random()*40)+'px';
+      document.body.appendChild(el);setTimeout(()=>el.remove(),1000);
+    },i*110);
+  });
+}
+
+function burstCoins(n){
+  for(let i=0;i<Math.min(n,5);i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');el.className='coin-burst';el.textContent='🪙';
+      el.style.left=(30+Math.random()*60)+'vw';el.style.top='50vh';
+      const dx=(Math.random()-.5)*200,dy=-100-Math.random()*150;
+      el.style.setProperty('--ct',`translate(${dx}px,${dy}px)`);
+      document.body.appendChild(el);setTimeout(()=>el.remove(),1000);
+    },i*80);
+  }
+}
+
+function showBonus(text){
+  const b=document.getElementById('bonus-popup');
+  b.innerHTML=text;b.classList.add('show');
+  setTimeout(()=>b.classList.remove('show'),1900);
+}
+
+// ══════════════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════════════
+function buildHome(){
+  document.getElementById('home-score').textContent=gs.score;
+  document.getElementById('home-coins').textContent=gs.coins;
+  document.getElementById('home-streak').textContent=gs.streak;
+  const track=document.getElementById('levels-track');
+  track.innerHTML='';
+  LEVELS.forEach((lv,i)=>{
+    const done=gs.levelsDone.has(lv.id);
+    const unlocked=i===0||gs.levelsDone.has(LEVELS[i-1].id);
+    if(!done&&unlocked) currentLevel=i;
+    if(i>0){const c=document.createElement('div');c.className='level-connector';track.appendChild(c);}
+    const node=document.createElement('div');node.className='level-node';
+    const cls=done?'done':(unlocked?(lv.boss?'boss':'unlocked'):(lv.boss?'boss locked':'locked'));
+    node.innerHTML=`
+      <div class="level-btn ${cls}" onclick="${unlocked?`startLevel(${i})`:''}" title="${lv.desc}">
+        <span class="level-emoji">${done?'✅':lv.icon}</span>
+        <span class="level-num">Lv.${lv.id}</span>
+      </div>
+      <div class="level-label">${lv.name}</div>`;
+    track.appendChild(node);
+  });
+}
+
+function goHome(){buildHome();showScreen('home');}
+
+// ══════════════════════════════════════════════════
+// QUESTION GENERATION
+// ══════════════════════════════════════════════════
+const MSGS_OK=['Masha\'Allah! 🌟','Amazing! ⭐','Brilliant! 🎉','You got it! 💫','Superb! 🔥','Keep going! ✨','Outstanding! 🌙'];
+const MSGS_NO=['Almost! Try next 💪','Keep going! 🌟','No worries! 📚','You got this! 🤗','Every mistake is learning! ⭐'];
+const MSGS_START=['Can you read this? 🌙','What does this say? 🤔','Do you know this? ⭐','Let\'s learn! 📚','You can do it! 💪','Read carefully! 👀'];
+
+function makeQ(type,pool){
+  const item=rand(pool);
+  if(type==='letter-name'){
+    const wrongs=pick(ALL_LETTERS.filter(l=>l.name!==item.name),3).map(l=>l.name);
+    return {
+      display:item.ar,big:true,question:'What is the name of this letter?',
+      answer:item.name,options:shuffle([item.name,...wrongs]),speak:item.ar,
+      badge:'🔤 Letter Name',badgeCls:'badge-letter',
+      extra:`<div class="word-breakdown"><div class="wb-row"><span class="wb-arabic">${item.isolated}</span><span class="wb-arrow">→</span><span class="wb-roman">/${item.roman}/</span></div><div class="wb-row"><span class="wb-meaning">${item.note}</span></div><div class="wb-row"><span class="wb-meaning">Example: ${item.example}</span></div></div>`
+    };
+  }
+  if(type==='letter-sound'){
+    const wrongs=pick(ALL_LETTERS.filter(l=>l.ar!==item.ar),3).map(l=>'/'+l.roman+'/');
+    return {
+      display:item.ar,big:true,question:'What sound does this letter make?',
+      answer:'/'+item.roman+'/',options:shuffle(['/'+item.roman+'/',...wrongs]),speak:item.ar,
+      badge:'🔊 Letter Sound',badgeCls:'badge-letter',extra:''
+    };
+  }
+  if(type==='harakat-id'||type==='harakat-full'){
+    const allMarks=['Fatha','Kasra','Damma','Sukun','Shadda','Tanwin Damma','Tanwin Fatha','Tanwin Kasra'];
+    const wrongs=pick(allMarks.filter(m=>!item.mark.includes(m)&&!m.includes(item.mark.split(' ')[0])||false),3);
+    // get 3 distinct wrong marks
+    const wrongMarks=pick(ALL_HARAKAT.filter(h=>h.roman!==item.roman),3).map(h=>h.mark+' ('+h.markDesc+')');
+    const correctLabel=item.mark+' ('+item.markDesc+')';
+    return {
+      display:item.ar,big:true,question:'What vowel mark is on this letter?',
+      answer:correctLabel,options:shuffle([correctLabel,...wrongMarks]),speak:item.speak,
+      badge:'◌َ Harakat',badgeCls:'badge-harakat',
+      extra:`<div class="harakat-legend"><span class="hk-tag hk-fatha">Fatha = a</span><span class="hk-tag hk-kasra">Kasra = i</span><span class="hk-tag hk-damma">Damma = u</span><span class="hk-tag hk-sukun">Sukun = silent</span><span class="hk-tag hk-shadda">Shadda = doubled</span></div>`
+    };
+  }
+  if(type==='syllable'){
+    const wrongs=pick(TWO_LETTER_SYLLABLES.filter(s=>s.roman!==item.roman),3).map(s=>s.roman);
+    return {
+      display:item.ar,big:true,question:'How do you read this syllable / word?',
+      answer:item.roman,options:shuffle([item.roman,...wrongs]),speak:item.ar,
+      badge:'🔡 Syllable',badgeCls:'badge-syllable',
+      extra:`<div class="word-breakdown"><div class="wb-row"><span class="wb-meaning">Meaning: ${item.meaning}</span></div></div>`
+    };
+  }
+  if(type==='syllable-build'){
+    // Show a word, ask which syllable comes first
+    const syls=item.syllables;
+    const correctFirst=syls[0];
+    const allSyls=ALL_WORDS.filter(w=>w.syllables.length>1).map(w=>w.syllables[0]);
+    const wrongs=pick(allSyls.filter(s=>s!==correctFirst),3);
+    return {
+      display:item.ar,big:true,question:`"${item.english}" (${item.phonetic}) — which is the FIRST syllable?`,
+      answer:correctFirst,options:shuffle([correctFirst,...wrongs]),speak:item.ar,
+      badge:'🧩 Build Words',badgeCls:'badge-syllable',optArabic:true,
+      extra:`<div class="syllable-display">${item.syllables.map((s,i)=>`<span class="syl-chip" onclick="speak('${s}')">${s}</span>`).join('<span style="color:#aaa;font-size:1rem;align-self:center">·</span>')}</div>`
+    };
+  }
+  if(type==='word'){
+    const wrongs=pick(ALL_WORDS.filter(w=>w.english!==item.english),3).map(w=>w.english);
+    return {
+      display:item.ar,big:true,question:`What does this word mean? (${item.phonetic})`,
+      answer:item.english,options:shuffle([item.english,...wrongs]),speak:item.ar,
+      badge:'📖 Word',badgeCls:'badge-word',
+      extra:`<div class="syllable-display">${item.syllables.map(s=>`<span class="syl-chip" onclick="speak('${s}')">${s}</span>`).join('<span style="color:#aaa;align-self:center">·</span>')}</div>`
+    };
+  }
+  if(type==='mixed-all'){
+    const r=Math.random();
+    if(r<0.35) return makeQ('word',ALL_WORDS);
+    else if(r<0.55) return makeQ('letter-name',ALL_LETTERS);
+    else if(r<0.75) return makeQ('harakat-id',ALL_HARAKAT);
+    else return makeQ('syllable',TWO_LETTER_SYLLABLES);
+  }
+  return makeQ('word',ALL_WORDS);
+}
+
+// ══════════════════════════════════════════════════
+// GAME FLOW
+// ══════════════════════════════════════════════════
+function startLevel(i){
+  currentLevel=i;
+  const lv=LEVELS[i];
+  gs.lives=3;gs.correct=0;gs.sessionCoins=0;gs.qIndex=0;gs.bestStreak=0;
+  gs.questions=Array.from({length:lv.qs},()=>makeQ(lv.type,lv.data||ALL_WORDS));
+  document.getElementById('level-title-bar').textContent=`${lv.icon} Lv.${lv.id} — ${lv.name}`;
+  updateLives();
+  showScreen('game');
+  renderQ();
+}
+
+function renderQ(){
+  const q=gs.questions[gs.qIndex];
+  currentQ=q;
+  const pct=(gs.qIndex/gs.questions.length)*100;
+  document.getElementById('game-progress-fill').style.width=pct+'%';
+  setSpeech(rand(MSGS_START));
+
+  // Reset card animation
+  const card=document.getElementById('question-card');
+  card.style.animation='none';card.offsetHeight;card.style.animation='cdrop .4s cubic-bezier(.34,1.56,.64,1)';
+
+  document.getElementById('qtype-badge').textContent=q.badge||'Question';
+  document.getElementById('qtype-badge').className='qtype-badge '+(q.badgeCls||'badge-word');
+  document.getElementById('question-text').textContent=q.question;
+  document.getElementById('arabic-display').textContent=q.display;
+  document.getElementById('arabic-display').className=q.big?'arabic-big':'arabic-medium';
+  document.getElementById('extra-content').innerHTML=q.extra||'';
+  document.getElementById('fb-bubble').className='fb-bubble';
+  document.getElementById('fb-bubble').textContent='';
+  document.getElementById('next-btn').className='next-game-btn';
+
+  // Options
+  const grid=document.getElementById('options-grid');
+  grid.innerHTML='';
+  grid.className='options-grid';
+  q.options.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='option-btn'+(q.optArabic?' arabic-opt':'');
+    btn.textContent=opt;
+    btn.onclick=()=>checkAns(btn,opt,q.answer,q.speak);
+    grid.appendChild(btn);
+  });
+
+  if(q.speak) setTimeout(()=>speak(q.speak),350);
+}
+
+function hearCurrent(){if(currentQ&&currentQ.speak)speak(currentQ.speak);}
+
+function checkAns(btn,chosen,correct,spk){
+  document.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+  document.getElementById('next-btn').classList.add('show');
+  const fb=document.getElementById('fb-bubble');
+  const mc=document.getElementById('mascot');
+  if(chosen===correct){
+    btn.classList.add('correct');
+    gs.correct++;gs.streak++;gs.bestStreak=Math.max(gs.bestStreak,gs.streak);gs.score+=10;
+    let coins=1;
+    if(gs.streak%3===0){coins=3;showBonus(`🔥 ${gs.streak} Streak! +3 🪙`);}
+    if(gs.streak===5) showBonus('🌟 5 in a row! AMAZING!');
+    if(gs.streak===10) showBonus('⚡ UNSTOPPABLE! 10 streak!');
+    gs.coins+=coins;gs.sessionCoins+=coins;
+    burstCoins(coins);
+    fb.textContent=rand(MSGS_OK);fb.className='fb-bubble show cfb';
+    mc.className='mascot-comp happy';setTimeout(()=>mc.className='mascot-comp',700);
+    setSpeech(rand(MSGS_OK));
+    const r=btn.getBoundingClientRect();popStar(r.left+r.width/2,r.top+r.height/2);
+  } else {
+    btn.classList.add('wrong');
+    gs.streak=0;gs.lives--;updateLives();
+    document.querySelectorAll('.option-btn').forEach(b=>{if(b.textContent===correct)b.classList.add('correct');});
+    fb.textContent=`💡 Answer: "${correct}" — ${rand(MSGS_NO)}`;fb.className='fb-bubble show wfb';
+    mc.className='mascot-comp sad';setTimeout(()=>mc.className='mascot-comp',700);
+    setSpeech(rand(MSGS_NO));
+    if(gs.lives<=0){setTimeout(showResults,1100);return;}
+  }
+  if(spk) setTimeout(()=>speak(spk),300);
+  save();
+}
+
+function nextQuestion(){
+  gs.qIndex++;
+  if(gs.qIndex>=gs.questions.length) showResults();
+  else renderQ();
+}
+
+function updateLives(){
+  for(let i=1;i<=3;i++) document.getElementById('h'+i).classList.toggle('lost',i>gs.lives);
+}
+
+function setSpeech(text){
+  const el=document.getElementById('mascot-speech');
+  el.style.animation='none';el.offsetHeight;el.style.animation='spop .3s ease';
+  el.textContent=text;
+}
+
+// ══════════════════════════════════════════════════
+// RESULTS
+// ══════════════════════════════════════════════════
+function showResults(){
+  const total=gs.questions.length,pct=gs.correct/total,lv=LEVELS[currentLevel];
+  let stars='💫',title='Keep Going!',sub='Practice makes perfect!',emoji='🤗';
+  if(pct>=.9){stars='⭐⭐⭐';title='Perfect!';sub='You\'re incredible! 🧠';emoji='🎉';gs.levelsDone.add(lv.id);}
+  else if(pct>=.7){stars='⭐⭐';title='Great Job!';sub='Almost perfect! 💪';emoji='😄';gs.levelsDone.add(lv.id);}
+  else if(pct>=.5){stars='⭐';title='Good Effort!';sub='A bit more practice!';emoji='😊';gs.levelsDone.add(lv.id);}
+  document.getElementById('result-mascot').textContent=emoji;
+  document.getElementById('result-title').textContent=title;
+  document.getElementById('result-sub').textContent=sub+` (${gs.correct}/${total} correct)`;
+  document.getElementById('result-stars').textContent=stars;
+  document.getElementById('res-correct').textContent=gs.correct;
+  document.getElementById('res-coins').textContent=gs.sessionCoins;
+  document.getElementById('res-streak').textContent=gs.bestStreak;
+  const nb=document.getElementById('btn-next-level');
+  nb.style.display=currentLevel+1<LEVELS.length?'block':'none';
+  save();showScreen('results');
+  setTimeout(()=>{burstCoins(5);popStar(window.innerWidth/2,window.innerHeight/2);},400);
+}
+
+function continueNext(){if(currentLevel+1<LEVELS.length)startLevel(currentLevel+1);else goHome();}
+function replayLevel(){startLevel(currentLevel);}
+
+// INIT
+buildHome();
+
+// ══════════════════════════════════════════════════
+// PWA: Service Worker Registration
+// ══════════════════════════════════════════════════
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => {
+        console.log('[PWA] SW registered:', reg.scope);
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              showPWAToast('🔄 App updated! Reload for latest.', 5000);
+            }
+          });
+        });
+      })
+      .catch(err => console.log('[PWA] SW failed:', err));
+  });
+}
+
+// ══════════════════════════════════════════════════
+// PWA: Install Prompt
+// ══════════════════════════════════════════════════
+let deferredInstall = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstall = e;
+  setTimeout(showInstallBanner, 4000);
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstall = null;
+  hideInstallBanner();
+  showPWAToast('🎉 Arabic Quest installed! Find it on your home screen.', 4000);
+});
+
+function showInstallBanner() {
+  if (deferredInstall) document.getElementById('install-banner').classList.add('show');
+}
+function hideInstallBanner() {
+  document.getElementById('install-banner').classList.remove('show');
+}
+async function installApp() {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  const { outcome } = await deferredInstall.userChoice;
+  console.log('[PWA] Install:', outcome);
+  deferredInstall = null;
+  hideInstallBanner();
+}
+
+// ══════════════════════════════════════════════════
+// PWA: Offline / Online Detection
+// ══════════════════════════════════════════════════
+window.addEventListener('online',  () => { showPWAToast('✅ Back online!', 2500); document.getElementById('offline-badge').style.display='none'; });
+window.addEventListener('offline', () => { showPWAToast('📴 Offline — game still works!', 3500); document.getElementById('offline-badge').style.display='flex'; });
+function showPWAToast(msg, dur=3000) {
+  const t = document.getElementById('pwa-toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+if (!navigator.onLine) document.getElementById('offline-badge').style.display='flex';
+
+// ══════════════════════════════════════════════════
+// PWA: Keyboard Navigation
+// ══════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if ((e.key==='Enter'||e.key===' ') && document.getElementById('screen-game').classList.contains('active')) {
+    const nb = document.getElementById('next-btn');
+    if (nb && nb.classList.contains('show')) { e.preventDefault(); nextQuestion(); }
+  }
+});
+</script>
+
+<!-- PWA: Install Banner -->
+<div id="install-banner" style="position:fixed;bottom:0;left:0;right:0;z-index:1000;
+  background:linear-gradient(135deg,#1A1A2E,#2D2A22);color:white;
+  padding:16px 20px max(16px,env(safe-area-inset-bottom,16px));
+  display:flex;align-items:center;gap:14px;
+  transform:translateY(110%);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 -4px 24px rgba(0,0,0,0.35);border-top:2px solid rgba(78,205,196,0.4);
+  font-family:'Baloo 2',cursive;">
+  <div style="font-size:2.4rem;flex-shrink:0">🧞</div>
+  <div style="flex:1;min-width:0">
+    <div style="font-weight:800;font-size:.98rem;line-height:1.2">Install Arabic Quest!</div>
+    <div style="font-size:.72rem;opacity:.75;margin-top:2px">Play offline, anytime 📴✨</div>
+  </div>
+  <button onclick="installApp()" style="background:#4ECDC4;border:none;border-radius:50px;
+    padding:10px 18px;color:white;font-family:'Baloo 2',cursive;font-weight:800;font-size:.82rem;
+    cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 12px rgba(78,205,196,.4);">
+    📲 Install
+  </button>
+  <button onclick="hideInstallBanner()" style="background:rgba(255,255,255,.12);border:none;
+    border-radius:50%;width:32px;height:32px;color:white;font-size:1rem;cursor:pointer;flex-shrink:0;">✕</button>
+</div>
+
+<!-- PWA: Offline Badge -->
+<div id="offline-badge" style="display:none;position:fixed;top:12px;right:12px;z-index:1000;
+  background:#FF6B6B;color:white;border-radius:50px;padding:5px 12px;
+  font-family:'Baloo 2',cursive;font-size:.7rem;font-weight:700;
+  align-items:center;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.2);">📴 Offline</div>
+
+<!-- PWA: Toast -->
+<div id="pwa-toast" style="position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:#2D2A22;color:white;border-radius:50px;padding:12px 22px;
+  font-family:'Baloo 2',cursive;font-size:.83rem;font-weight:600;z-index:1001;
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none;max-width:90vw;text-align:center;"></div>
+
+<style>
+#install-banner.show{transform:translateY(0)!important;}
+#pwa-toast.show{transform:translateX(-50%) translateY(0)!important;}
+@media(display-mode:standalone){
+  body{padding-top:env(safe-area-inset-top,0px);}
+  .game-topbar{padding-top:max(14px,env(safe-area-inset-top,14px));}
+}
+.option-btn:focus-visible{outline:3px solid #4ECDC4;outline-offset:2px;}
+.next-game-btn:focus-visible{outline:3px solid white;outline-offset:2px;}
+</style>
+</body>
+</html>
